@@ -18,6 +18,7 @@ nav{display:flex;gap:10px;margin-bottom:16px}img{display:block;width:100%;border
 .gap{border:2px dashed var(--line);border-radius:10px;padding:6px 14px}
 #grid button{text-align:left}#grid b{display:block;margin-top:4px}#grid small{display:flex;align-items:center;gap:6px}.tag{color:#fff;border-radius:99px;padding:0 10px}
 dialog{width:min(860px,calc(100% - 24px));max-height:90vh;overflow:auto;padding:0;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#000a}.x{position:sticky;top:8px;float:right;margin:8px 8px 0 0;z-index:1}#dlg #view{clear:both;padding-top:8px}html:has(dialog[open]){overflow:hidden}
+#dlg{touch-action:pan-y pinch-zoom}
 </style></head><body><main><h1>Jeff的熊熊圖鑑</h1>
 <nav><button data-tab="chars">角色卡</button><button data-tab="items">道具卡</button></nav>
 <div id="grid"></div><dialog id="dlg" aria-label="卡片詳細資料"><button class="x" data-act="close" aria-label="關閉">✕</button><section id="view"></section></dialog></main>
@@ -32,6 +33,7 @@ const chars=[
 {id:'kid',name:'小孩熊',type:'一般',s:[50,10,10,10],move:'玩吃',note:'♡+10，次數 10/10',stage:'基礎',desc:'手上拿著黃色瓶子和紅色玩具的熊寶寶。'}];
 // 道具卡格式：{id:'圖片代號',name:'名稱',type:'類型',effect:'效果',desc:'說明'}
 const items=[{"id": "icecream", "name": "冰淇淋", "type": "道具", "effect": "🗡️ 攻擊 +50", "limit": "", "desc": "一支有三球口味的甜筒冰淇淋。"}, {"id": "cement", "name": "水泥", "type": "道具", "effect": "附有這張卡的熊熊 🗡️ 攻擊 +30", "limit": "限岩石、地面屬性，2階進化以上", "desc": "一坨灰色的水泥。"}, {"id": "hammer", "name": "星星鎚", "type": "道具", "effect": "熊熊 🗡️ 攻擊 50", "limit": "", "desc": "鎚頭側面有一顆星星的木鎚。"}, {"id": "feed", "name": "熊熊飼料", "type": "道具", "effect": "🗡️ 攻擊 +80", "limit": "限 70+（卡上部分字被塗掉）", "desc": "一盒給熊熊吃的飼料。"}, {"id": "clothes", "name": "衣服", "type": "道具", "effect": "換屬性", "limit": "一次性", "desc": "一件藍綠色的熊熊造型衣服。"},{"id": "book", "name": "魔書", "type": "道具", "effect": "🗡️ 攻擊 +30　🛡️ 防禦 +30　🏃 速度 +30", "limit": "限殭屍熊", "desc": "一本紫色封面的魔法書。"},{"id": "sausage", "name": "模仿香腸", "type": "道具", "effect": "選場上的一張熊熊，把牠的能力複製到附有這張卡的熊熊身上", "limit": "限吃飯熊進化形", "desc": "一根烤香腸。"},{"id": "screw", "name": "螺栓", "type": "道具", "effect": "🛡️ 防禦 +60", "limit": "", "desc": "一根灰色的大螺栓。"},{"id": "peach", "name": "屁屁桃子", "type": "道具", "effect": "附有這張卡的熊熊有受傷時，每回合回 ❤️ 20", "limit": "限進化熊熊", "desc": "一顆形狀像屁股的桃子。"},{"id": "bighammer", "name": "大鎚鎚", "type": "道具", "effect": "附有這張卡的熊熊攻擊時，🗡️ 攻擊加上 ❤️ HP 的攻擊力", "limit": "", "desc": "一把大大的木鎚。"},{"id": "gold", "name": "金塊", "type": "道具", "effect": "我方受到的 🗡️ 攻擊 -50", "limit": "", "desc": "一塊金黃色的金塊。"},{"id": "scope", "name": "狙擊鏡", "type": "道具", "effect": "附有這張卡的熊熊可以攻擊對手的備戰熊熊", "limit": "", "desc": "黑色的狙擊鏡。"},{"id": "armor", "name": "噴射背包", "type": "道具", "effect": "不會受到地面系熊熊的傷害", "limit": "限沒速度", "desc": "黃色的背包，兩側會噴火。"},{"id": "smile", "name": "微笑骨", "type": "道具", "effect": "附有這張卡的熊熊受到傷害時，使用招式的熊熊 ❤️ -50", "limit": "限2階進化型", "desc": "一副會笑的假牙。"},{"id": "santa", "name": "聖誕帽", "type": "道具", "effect": "對手 🗡️ 攻擊 -50", "limit": "", "desc": "一頂紅色的聖誕帽。"}];
+/*edits*/for(const [id,d] of Object.entries({"bear50": {"hp": "40", "uses": "50/50", "desc": "另一張粉紅熊熊，胸口一樣有紅色圓點。"}, "bighammer": {"effect": "附有這張卡的熊熊攻擊時，🗡️ 攻擊加上 ❤️ HP 減少量的攻擊力"}, "feed": {"effect": "🗡️ 攻擊 +80", "limit": "限防禦70以上"}, "frank": {"hp": "200", "ma": "+25", "mh": "+25", "move": "餓餓"}, "hammer": {"effect": "熊熊 🗡️ 攻擊 +50"}, "kid": {"ma": "+10", "mh": "+10"}, "monster": {"ma": "+20"}})){const c=chars.concat(items).find(x=>x.id===id);for(const k in d){const i=['hp','atk','def','spd'].indexOf(k);if(i<0)c[k]=d[k];else{c.s=[...c.s];c.s[i]=+d[k]}}}/*end*/
 const $=s=>document.querySelector(s);let tab='chars',cur='bear40';
 const TYPE={道具:'8A6A2F',一般:'9FA19F',格鬥:'FF8000',飛行:'81B9EF',毒:'9141CB',地面:'915121',岩石:'AFA981',蟲:'91A119',幽靈:'704170',鋼:'60A1B8',火:'E62829',水:'2980EF',草:'3FA129',電:'FAC000',超能力:'EF4179',冰:'3DCEF3',龍:'5060E1',惡:'624D4E',妖精:'EF70EF'};
 const color=c=>'#'+(TYPE[c.type]||TYPE.一般);
@@ -52,7 +54,7 @@ const c=list.find(x=>x.id===cur)||list[0],v=$('#view');
 if(!c){v.innerHTML='<p>還沒有道具卡。拍下道具卡的照片傳給 Claude，就能裁切後加到這裡。</p>';return}
 let h=`<div><img src="${IMG[c.id]||''}" alt="${c.name}的手繪卡片"></div><div style="--c:${color(c)}"><h2>${c.name} <span class="t">${c.type}</span></h2><p>${c.desc}</p>`;
 if(tab==='chars'){
-const max=[200,140,140,140];
+const max=[600,600,600,600];
 h+='<dl>'+['❤️ HP','🗡️ 攻擊','🛡️ 防禦','🏃 速度'].map((n,i)=>`<dt>${n}</dt><dd>${c.s[i]??'？'}</dd><dd class="bar"><i style="width:${(c.s[i]||0)/max[i]*100}%"></i></dd>`).join('')+`</dl><h3>招式：${c.move}</h3><p>${Object.entries(ICON).filter(([k])=>c[k]).map(([k,[i,n]])=>`<span title="${n}">${i} ${n} ${c[k]}</span>`).join('　')}<br>使用次數 ${c.uses}</p><p>${c.note}</p><h3>進化路線</h3><p>${c.stage}</p><div class="evo">`;
 const by=id=>btn(list.find(x=>x.id===id)),to='<span>進化成</span>';
 if(c.evo)h+=by(c.id==='bear50'?'bear50':'bear40')+to+by('monster');
@@ -64,4 +66,9 @@ v.innerHTML=h+'</div>'}
 document.addEventListener('click',e=>{const dlg=$('#dlg');if(e.target===dlg){dlg.close();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='close'){dlg.close();return}const fromGrid=!!b.closest('#grid');if(b.dataset.tab)tab=b.dataset.tab;else cur=b.dataset.id;draw();if(fromGrid){dlg.showModal();dlg.scrollTop=0}});
 $('#dlg').onclose=()=>{};
 draw();
+function step(n){if(!$('#dlg').open||document.querySelector('#view input'))return;const L=tab==='chars'?chars:items;cur=L[(L.findIndex(c=>c.id===cur)+n+L.length)%L.length].id;draw();$('#dlg').scrollTop=0}
+let start=null;const d=$('#dlg');
+d.addEventListener('touchstart',e=>{const t=e.touches[0];start=e.touches.length===1?[t.clientX,t.clientY]:null},{passive:true});
+d.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],x=t.clientX-start[0],y=t.clientY-start[1];start=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)step(x<0?1:-1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 </script></body></html>
