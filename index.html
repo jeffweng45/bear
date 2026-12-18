@@ -1,85 +1,172 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jeff的熊熊圖鑑</title>
-<meta name="claude:search" content="手繪熊熊卡片圖鑑。可切換角色卡與道具卡，點選卡片查看圖片、HP、攻擊、防禦、速度、招式、進化路線與說明。類似寶可夢圖鑑的自製卡牌目錄。">
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jeff的熊熊圖鑑</title>
+<meta name="description" content="手繪熊熊卡片圖鑑：角色卡、道具卡、屬性、招式與進化路線。">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#dcefea;--paper:#fffdf8;--ink:#35333a;--line:#77717c;--pink:#d9619a;--teal:#23877c;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#18292a;--paper:#24363a;--ink:#f1ede6;--line:#9aaaaa;--pink:#f08cba;--teal:#6fd0c2;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#18292a;--paper:#24363a;--ink:#f1ede6;--line:#9aaaaa;--pink:#f08cba;--teal:#6fd0c2;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Huninn,"Noto Sans TC","Microsoft JhengHei",sans-serif}
-main{max-width:980px;margin:auto;padding:20px 16px}h1{font-size:2.2rem;margin:0 0 8px}h2,h3{margin:0 0 6px}
+:root{--bg:#dcefea;--paper:#fffdf8;--ink:#35333a;--line:#77717c;--pink:#d9619a;--teal:#23877c;--fav:#d6336c;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{--bg:#18292a;--paper:#24363a;--ink:#f1ede6;--line:#9aaaaa;--pink:#f08cba;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Huninn,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:980px;margin:auto;padding:20px 16px}
+h1{font-size:2.2rem;margin:0 0 8px}h2,h3{margin:0 0 6px}
 button{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:6px 14px}
-button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-nav{display:flex;gap:10px;margin-bottom:16px}img{display:block;width:100%;border-radius:6px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:20px}#grid button{padding:6px}
-#view{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;background:var(--paper);border-radius:14px;padding:16px}
-.t{background:var(--c);color:#fff;border-radius:99px;padding:0 12px;font-size:1rem;vertical-align:middle}dl{display:grid;grid-template-columns:5em 3em 1fr;align-items:center;gap:4px 8px;margin:10px 0}dd{margin:0}
+button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+img{display:block;width:100%;border-radius:6px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.n{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:99px;background:var(--line);color:var(--paper);font-size:.85em;text-align:center}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.cell{position:relative}.cell>button:not(.heart){width:100%;padding:6px;text-align:left}
+.cell b{display:block;margin-top:4px}.cell small{display:flex;align-items:center;gap:6px}
+.tag{background:var(--c);color:#fff;border-radius:99px;padding:0 10px}
+.heart,.fav{color:var(--fav);line-height:1.4}
+.heart{position:absolute;top:6px;right:6px;z-index:1;padding:0 8px;border-radius:99px;font-size:1.25rem}
+.fav{padding:0 10px;font-size:1.2rem;vertical-align:middle}
+:is(.heart,.fav)[aria-pressed=true]{background:var(--fav);color:#fff;border-color:var(--fav);box-shadow:none}
+dialog{width:min(860px,calc(100% - 24px));max-height:90vh;overflow:auto;padding:0;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);touch-action:pan-y pinch-zoom}
+dialog::backdrop{background:#000a}html:has(dialog[open]){overflow:hidden}
+.x{position:sticky;top:8px;float:right;margin:8px 8px 0 0;z-index:1}
+#view{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;padding:8px 16px 16px}
+.t{background:var(--c);color:#fff;border-radius:99px;padding:0 12px;font-size:1rem;vertical-align:middle}
+dl{display:grid;grid-template-columns:5em 3em 1fr;align-items:center;gap:4px 8px;margin:10px 0}dd{margin:0}
 .bar{height:10px;border:1px solid var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
-.evo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px}
+.evo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
 .gap{border:2px dashed var(--line);border-radius:10px;padding:6px 14px}
-#grid button{text-align:left}#grid b{display:block;margin-top:4px}#grid small{display:flex;align-items:center;gap:6px}.tag{color:#fff;border-radius:99px;padding:0 10px}
-dialog{width:min(860px,calc(100% - 24px));max-height:90vh;overflow:auto;padding:0;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#000a}.x{position:sticky;top:8px;float:right;margin:8px 8px 0 0;z-index:1}#dlg #view{clear:both;padding-top:8px}html:has(dialog[open]){overflow:hidden}
-#dlg{touch-action:pan-y pinch-zoom}
-#grid .heart{padding:0 8px;line-height:1.4}.cell{position:relative}.cell>button:not(.heart){width:100%}.heart{position:absolute;top:6px;right:6px;z-index:1;padding:0 8px;border-radius:99px;font-size:1.25rem;line-height:1.5}.heart,.fav{color:#d6336c}.fav{padding:0 10px;vertical-align:middle;font-size:1.2rem}.heart[aria-pressed=true],.fav[aria-pressed=true]{background:#d6336c;color:#fff;border-color:#d6336c;box-shadow:none}
-nav .n{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:99px;background:var(--line);color:var(--paper);font-size:.85em;text-align:center}
-</style></head><body><main><h1>Jeff的熊熊圖鑑</h1>
-<nav><button data-tab="chars">角色卡</button><button data-tab="items">道具卡</button><button data-tab="favs">♥ 最愛</button></nav>
-<div id="grid"></div><dialog id="dlg" aria-label="卡片詳細資料"><button class="x" data-act="close" aria-label="關閉">✕</button><section id="view"></section></dialog></main>
+</style>
+</head>
+<body>
+<main>
+<h1>Jeff的熊熊圖鑑</h1>
+<nav><button data-tab="chars"></button><button data-tab="items"></button><button data-tab="favs"></button></nav>
+<div id="grid"></div>
+</main>
+<dialog id="dlg" aria-label="卡片詳細資料"><button class="x" aria-label="關閉">✕</button><section id="view"></section></dialog>
 <script>
-const IMG={"icecream": "cards/icecream.jpg", "cement": "cards/cement.jpg", "hammer": "cards/hammer.jpg", "feed": "cards/feed.jpg", "clothes": "cards/clothes.jpg", "bear40": "cards/bear40.jpg", "bear50": "cards/bear50.jpg", "monster": "cards/monster.jpg", "frank": "cards/frank.jpg", "kid": "cards/kid.jpg", "book": "cards/book.jpg", "sausage": "cards/sausage.jpg", "screw": "cards/screw.jpg", "peach": "cards/peach.jpg", "bighammer": "cards/bighammer.jpg", "gold": "cards/gold.jpg", "scope": "cards/scope.jpg", "armor": "cards/armor.jpg", "smile": "cards/smile.jpg", "santa": "cards/santa.jpg", "bear3": "cards/bear3.jpg", "ghost": "cards/ghost.jpg", "teen": "cards/teen.jpg", "adult": "cards/adult.jpg", "dad": "cards/dad.jpg", "old": "cards/old.jpg", "zombie": "cards/zombie.jpg", "shop": "cards/shop.jpg", "company": "cards/company.jpg", "rebuild": "cards/rebuild.jpg", "houseman": "cards/houseman.jpg", "armstrong": "cards/armstrong.jpg"};
-// null 代表照片上看不清楚
-const chars=[
-{id:'bear40',name:'熊熊',ver:'HP40 版',type:'一般',s:[40,10,10,10],move:'拳頭',note:'卡上寫「×+4」，次數 50/50',stage:'基礎',evo:1,desc:'粉紅色的小熊，胸口有一顆紅色圓點。進化路線的起點。'},
-{id:'bear50',name:'熊熊',ver:'另一張',type:'一般',s:[40,10,10,10],move:'拳頭',note:'卡上像是「9/50 (+4)」',stage:'基礎',evo:1,desc:'另一張粉紅熊熊，胸口一樣有紅色圓點。'},
-{id:'monster',name:'熊熊怪',type:'惡',s:[75,0,20,65],move:'亂咬',note:'次數 5/5，傷害倍數被反光遮住',stage:'從熊熊進化',evo:1,desc:'變成藍綠色的熊熊，一邊眼睛掉了出來，有尖牙和長爪。速度很快。'},
-{id:'frank',name:'科學怪熊',type:'惡',s:[200,0,140,0],move:'食我食我',note:'×75、+75，次數 3/3',stage:'從怪怪熊熊進化',desc:'頭上插著螺絲，邊吃邊說「好吃」。防禦超高，但攻擊和速度是 0。'},
-{id:'kid',name:'小孩熊',type:'一般',s:[50,10,10,10],move:'玩吃',note:'♡+10，次數 10/10',stage:'基礎',desc:'手上拿著黃色瓶子和紅色玩具的熊寶寶。'}];
-// 道具卡格式：{id:'圖片代號',name:'名稱',type:'類型',effect:'效果',desc:'說明'}
-const items=[{"id": "icecream", "name": "冰淇淋", "type": "道具", "effect": "🗡️ 攻擊 +50", "limit": "", "desc": "一支有三球口味的甜筒冰淇淋。"}, {"id": "cement", "name": "水泥", "type": "道具", "effect": "附有這張卡的熊熊 🗡️ 攻擊 +30", "limit": "限岩石、地面屬性，2階進化以上", "desc": "一坨灰色的水泥。"}, {"id": "hammer", "name": "星星鎚", "type": "道具", "effect": "熊熊 🗡️ 攻擊 50", "limit": "", "desc": "鎚頭側面有一顆星星的木鎚。"}, {"id": "feed", "name": "熊熊飼料", "type": "道具", "effect": "🗡️ 攻擊 +80", "limit": "限 70+（卡上部分字被塗掉）", "desc": "一盒給熊熊吃的飼料。"}, {"id": "clothes", "name": "衣服", "type": "道具", "effect": "換屬性", "limit": "一次性", "desc": "一件藍綠色的熊熊造型衣服。"},{"id": "book", "name": "魔書", "type": "道具", "effect": "🗡️ 攻擊 +30　🛡️ 防禦 +30　🏃 速度 +30", "limit": "限殭屍熊", "desc": "一本紫色封面的魔法書。"},{"id": "sausage", "name": "模仿香腸", "type": "道具", "effect": "選場上的一張熊熊，把牠的能力複製到附有這張卡的熊熊身上", "limit": "限吃飯熊進化形", "desc": "一根烤香腸。"},{"id": "screw", "name": "螺栓", "type": "道具", "effect": "🛡️ 防禦 +60", "limit": "", "desc": "一根灰色的大螺栓。"},{"id": "peach", "name": "屁屁桃子", "type": "道具", "effect": "附有這張卡的熊熊有受傷時，每回合回 ❤️ 20", "limit": "限進化熊熊", "desc": "一顆形狀像屁股的桃子。"},{"id": "bighammer", "name": "大鎚鎚", "type": "道具", "effect": "附有這張卡的熊熊攻擊時，🗡️ 攻擊加上 ❤️ HP 的攻擊力", "limit": "", "desc": "一把大大的木鎚。"},{"id": "gold", "name": "金塊", "type": "道具", "effect": "我方受到的 🗡️ 攻擊 -50", "limit": "", "desc": "一塊金黃色的金塊。"},{"id": "scope", "name": "狙擊鏡", "type": "道具", "effect": "附有這張卡的熊熊可以攻擊對手的備戰熊熊", "limit": "", "desc": "黑色的狙擊鏡。"},{"id": "armor", "name": "噴射背包", "type": "道具", "effect": "不會受到地面系熊熊的傷害", "limit": "限沒速度", "desc": "黃色的背包，兩側會噴火。"},{"id": "smile", "name": "微笑骨", "type": "道具", "effect": "附有這張卡的熊熊受到傷害時，使用招式的熊熊 ❤️ -50", "limit": "限2階進化型", "desc": "一副會笑的假牙。"},{"id": "santa", "name": "聖誕帽", "type": "道具", "effect": "對手 🗡️ 攻擊 -50", "limit": "", "desc": "一頂紅色的聖誕帽。"}];
-const $=s=>document.querySelector(s);let tab='chars',cur='bear40';
+// 屬性顏色（寶可夢配色）
 const TYPE={道具:'8A6A2F',一般:'9FA19F',格鬥:'FF8000',飛行:'81B9EF',毒:'9141CB',地面:'915121',岩石:'AFA981',蟲:'91A119',幽靈:'704170',鋼:'60A1B8',火:'E62829',水:'2980EF',草:'3FA129',電:'FAC000',超能力:'EF4179',冰:'3DCEF3',龍:'5060E1',惡:'624D4E',妖精:'EF70EF'};
+// 角色卡：s = [HP, 攻擊, 防禦, 速度]；a/h/d/v = 招式的 攻擊/HP/防禦/速度 效果
+const chars=[
+{"id":"bear40","name":"熊熊","type":"一般","s":[40,10,10,10],"move":"拳頭","a":"+4","uses":"50/50","stage":"基礎","desc":"粉紅色的小熊，胸口有一顆紅色圓點。"},
+{"id":"bear50","name":"熊熊","type":"一般","s":[40,10,10,10],"move":"拳頭","a":"+4","uses":"50/50","stage":"基礎","desc":"粉紅色的熊熊，胸口有紅色圓點。"},
+{"id":"bear3","name":"熊熊","type":"一般","s":[40,10,10,10],"move":"拳頭","a":"+4","uses":"50/50","stage":"基礎","desc":"頭很大、眼睛圓圓的粉紅熊。"},
+{"id":"monster","name":"熊熊怪","type":"惡","s":[75,0,20,65],"move":"亂咬","a":"+20","uses":"5/5","stage":"從熊熊進化","desc":"變成藍綠色的熊熊，一邊眼睛掉了出來，有尖牙和長爪。速度很快。"},
+{"id":"ghost","name":"鬼鬼熊","type":"幽靈","s":[140,0,85,0],"move":"鬼鬼","a":"+20","v":"+20","uses":"5/5","stage":"從熊熊進化","desc":"紫色的幽靈熊，下半身像水滴。"},
+{"id":"frank","name":"科學怪熊","type":"惡","s":[200,0,140,0],"move":"餓餓","a":"+25","h":"+25","uses":"3/3","stage":"從怪怪熊熊進化","desc":"頭上插著螺絲，邊吃邊說「好吃」。防禦超高，但攻擊和速度是 0。"},
+{"id":"kid","name":"小孩熊","type":"一般","s":[50,10,10,10],"move":"玩吃","a":"+10","h":"+10","uses":"10/10","stage":"基礎","desc":"手上拿著黃色瓶子和紅色玩具的熊寶寶。"},
+{"id":"teen","name":"少年熊","type":"一般","s":[100,40,40,5],"move":"玩球","v":"+20","uses":"4/4","stage":"從小孩熊進化","desc":"戴著黑色帽子，手拿黃色的球。"},
+{"id":"adult","name":"成人熊","type":"一般","s":[150,100,0,0],"move":"玩手機","d":"+40","uses":"2/2","stage":"從少年熊進化","desc":"戴黑色帽子，手拿黃色的手機。"},
+{"id":"dad","name":"爸爸熊","type":"一般","s":[200,50,60,30],"move":"玩手機","h":"+10","v":"+10","uses":"5/5","stage":"從成人熊進化","desc":"嘴邊有黑色鬍子，手拿咖啡色的手機。"},
+{"id":"old","name":"老人熊","type":"一般","s":[250,120,0,0],"move":"走路","d":"+25","v":"+25","uses":"3/3","stage":"從爸爸熊進化","desc":"嘴邊有灰色鬍子的老爺爺熊。","note":"攻擊的數字被卡片邊緣遮住"},
+{"id":"zombie","name":"殭屍熊","type":"幽靈","s":[350,220,0,10],"move":"咬人","a":"+25","d":"+25","uses":"5/5","stage":"從墳墓熊進化","desc":"綠色臉、棕色身體，雙手張開的殭屍熊。"},
+{"id":"shop","name":"商店熊","type":"岩石","s":[210,130,40,0],"move":"賣東西","a":"+10","d":"+20","uses":"5/5","stage":"從廢墟熊進化","desc":"灰色的小商店，兩側有紅色布條。"},
+{"id":"company","name":"公司熊","type":"岩石","s":[270,60,150,0],"move":"招募","a":"+30","d":"+10","uses":"5/5","stage":"從商店熊進化","desc":"粉紅色的熊頭大樓，旁邊有「熊公司」招牌。"},
+{"id":"rebuild","name":"重建熊","type":"地面","s":[600,20,330,0],"move":"建造","a":"+95","d":"+5","uses":"4/4","stage":"從空地熊進化","desc":"灰色的房子正在蓋，上面有起重機。"},
+{"id":"houseman","name":"房屋人熊","type":"鋼","s":[670,60,330,0],"move":"走動","a":"+100","d":"+10","uses":"4/4","stage":"從房屋熊進化","desc":"房子形狀的熊，頭戴紅色屋頂，長著四隻腳。"},
+{"id":"armstrong","name":"阿姆斯壯熊","type":"鋼","s":[160,25,50,0],"move":"阿姆斯壯（字跡不清）","a":"+15","uses":"3/3","stage":"從太空人熊進化","desc":"站在月球上的太空人熊。","note":"招式名稱和後面的 +10 圖示字跡不清；屬性也請確認"}];
+// 道具卡
+const items=[
+{"id":"icecream","name":"冰淇淋","effect":"🗡️ 攻擊 +50","desc":"一支有三球口味的甜筒冰淇淋。"},
+{"id":"cement","name":"水泥","effect":"附有這張卡的熊熊 🗡️ 攻擊 +30","limit":"限岩石、地面屬性，2階進化以上","desc":"一坨灰色的水泥。"},
+{"id":"hammer","name":"星星鎚","effect":"熊熊 🗡️ 攻擊 +50","desc":"鎚頭側面有一顆星星的木鎚。"},
+{"id":"feed","name":"熊熊飼料","effect":"🗡️ 攻擊 +80","limit":"限 🛡️ 防禦 70 以上","desc":"一盒給熊熊吃的飼料。"},
+{"id":"clothes","name":"衣服","effect":"換屬性","limit":"一次性","desc":"一件藍綠色的熊熊造型衣服。"},
+{"id":"book","name":"魔書","effect":"🗡️ 攻擊 +30　🛡️ 防禦 +30　🏃 速度 +30","limit":"限殭屍熊","desc":"一本紫色封面的魔法書。"},
+{"id":"sausage","name":"模仿香腸","effect":"選場上的一張熊熊，把牠的能力複製到附有這張卡的熊熊身上","limit":"限吃飯熊進化形","desc":"一根烤香腸。"},
+{"id":"screw","name":"螺栓","effect":"🛡️ 防禦 +60","desc":"一根灰色的大螺栓。"},
+{"id":"peach","name":"屁屁桃子","effect":"附有這張卡的熊熊有受傷時，每回合回 ❤️ 20","limit":"限進化熊熊","desc":"一顆形狀像屁股的桃子。"},
+{"id":"bighammer","name":"大鎚鎚","effect":"附有這張卡的熊熊攻擊時，🗡️ 攻擊加上 ❤️ HP 減少量的攻擊力","desc":"一把大大的木鎚。"},
+{"id":"gold","name":"金塊","effect":"我方受到的 🗡️ 攻擊 -50","desc":"一塊金黃色的金塊。"},
+{"id":"scope","name":"狙擊鏡","effect":"附有這張卡的熊熊可以攻擊對手的備戰熊熊","desc":"黑色的狙擊鏡。"},
+{"id":"armor","name":"噴射背包","effect":"不會受到地面系熊熊的傷害","limit":"限沒速度","desc":"黃色的背包，兩側會噴火。"},
+{"id":"smile","name":"微笑骨","effect":"附有這張卡的熊熊受到傷害時，使用招式的熊熊 ❤️ -50","limit":"限2階進化型","desc":"一副會笑的假牙。"},
+{"id":"santa","name":"聖誕帽","effect":"對手 🗡️ 攻擊 -50","desc":"一頂紅色的聖誕帽。"}];
+
+const ICON={a:['🗡️','攻擊'],h:['❤️','HP'],d:['🛡️','防禦'],v:['🏃','速度']};
+const LABEL={chars:'角色卡',items:'道具卡',favs:'♥ 最愛'};
+const cards=[...chars,...items.map(i=>({...i,type:'道具'}))];
+const $=s=>document.querySelector(s),dlg=$('#dlg');
 const color=c=>'#'+(TYPE[c.type]||TYPE.一般);
-const btn=c=>`<button data-id="${c.id}" aria-pressed="${c.id===cur}">${c.name}</button>`;
-const ICON={ma:['🗡️','攻擊'],mh:['❤️','HP'],md:['🛡️','防禦'],ms:['🏃','速度']};
-const FX={bear40:{ma:'+4',uses:'50/50'},bear50:{ma:'+4',uses:'9/50'},monster:{ma:'？',uses:'5/5'},frank:{ma:'75',mh:'+75',uses:'3/3'},kid:{mh:'+10',uses:'10/10'}};
-chars.forEach(c=>Object.assign(c,{note:'',ma:'',mh:'',md:'',ms:'',uses:''},FX[c.id]));
-chars.push(...[{"id": "bear3", "name": "熊熊", "type": "一般", "s": [40, 10, 10, 10], "move": "拳頭", "note": "", "stage": "基礎", "desc": "頭很大、眼睛圓圓的粉紅熊。", "ma": "+4", "mh": "", "md": "", "ms": "", "uses": "50/50"}, {"id": "ghost", "name": "鬼鬼熊", "type": "幽靈", "s": [140, 0, 85, 0], "move": "鬼魂", "note": "使用次數字跡不清，可能是 5/5", "stage": "從熊熊進化", "desc": "紫色的幽靈熊，下半身像水滴。", "ma": "+20", "mh": "", "md": "", "ms": "+20", "uses": "5/5"}, {"id": "teen", "name": "少年熊", "type": "一般", "s": [100, 40, 40, 5], "move": "玩球", "note": "", "stage": "從小孩熊進化", "desc": "戴著黑色帽子，手拿黃色的球。", "ma": "", "mh": "", "md": "", "ms": "+20", "uses": "4/4"}, {"id": "adult", "name": "成人熊", "type": "一般", "s": [150, 100, 0, 0], "move": "玩手機", "note": "", "stage": "從少年熊進化", "desc": "戴黑色帽子，手拿黃色的手機。", "ma": "", "mh": "", "md": "+40", "ms": "", "uses": "2/2"}, {"id": "dad", "name": "爸爸熊", "type": "一般", "s": [200, 50, 60, 30], "move": "玩手機", "note": "速度的數字比較模糊", "stage": "從成人熊進化", "desc": "嘴邊有黑色鬍子，手拿咖啡色的手機。", "ma": "", "mh": "+10", "md": "", "ms": "+10", "uses": "5/5"}, {"id": "old", "name": "老人熊", "type": "一般", "s": [250, 120, 0, 0], "move": "走路", "note": "攻擊的數字被卡片邊緣遮住", "stage": "從爸爸熊進化", "desc": "嘴邊有灰色鬍子的老爺爺熊。", "ma": "", "mh": "", "md": "+25", "ms": "+25", "uses": "3/3"}, {"id": "zombie", "name": "殭屍熊", "type": "幽靈", "s": [350, 220, 0, 10], "move": "咬人", "note": "", "stage": "從墳墓熊進化", "desc": "綠色臉、棕色身體，雙手張開的殭屍熊。", "ma": "+25", "mh": "", "md": "+25", "ms": "", "uses": "5/5"}, {"id": "shop", "name": "商店熊", "type": "岩石", "s": [260, 130, 40, 0], "move": "賣東西", "note": "防禦可能是 40 或 90", "stage": "從廢墟熊進化", "desc": "灰色的小商店，兩側有紅色布條。", "ma": "+10", "mh": "", "md": "+20", "ms": "", "uses": "5/5"}, {"id": "company", "name": "公司熊", "type": "岩石", "s": [270, 60, 150, 0], "move": "招募", "note": "", "stage": "從商店熊進化", "desc": "粉紅色的熊頭大樓，旁邊有「熊公司」招牌。", "ma": "+30", "mh": "", "md": "+10", "ms": "", "uses": "5/5"}, {"id": "rebuild", "name": "重建熊", "type": "地面", "s": [600, 20, 330, 0], "move": "建造", "note": "卡上屬性只寫「地」，我先當作地面", "stage": "從空地熊進化", "desc": "灰色的房子正在蓋，上面有起重機。", "ma": "+95", "mh": "", "md": "+5", "ms": "", "uses": "4/4"}, {"id": "houseman", "name": "房屋人熊", "type": "鋼", "s": [670, 40, 320, 0], "move": "走動", "note": "攻擊、防禦的數字比較模糊", "stage": "從房屋熊進化", "desc": "房子形狀的熊，頭戴紅色屋頂，長著四隻腳。", "ma": "+100", "mh": "", "md": "+10", "ms": "", "uses": "4/4"}, {"id": "armstrong", "name": "阿姆斯壯熊", "type": "鋼", "s": [160, 25, 20, 0], "move": "阿姆斯壯（字跡不清）", "note": "招式名稱和後面的 +10 圖示字跡不清；屬性也請確認", "stage": "從太空人熊進化", "desc": "站在月球上的太空人熊。", "ma": "+15", "mh": "", "md": "", "ms": "", "uses": "3/3"}]);
-const ORDER=["bear40", "bear50", "bear3", "monster", "ghost", "frank", "kid", "teen", "adult", "dad", "old", "zombie", "shop", "company", "rebuild", "houseman", "armstrong"];chars.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
-Object.assign(chars.find(c=>c.id==='bear50'),{uses:'50/50'});
-const F=[['name','名稱'],['type','屬性'],['hp','HP'],['atk','攻擊'],['def','防禦'],['spd','速度'],['move','招式'],['ma','招式🗡️攻擊'],['mh','招式❤️HP'],['md','招式🛡️防禦'],['ms','招式🏃速度'],['uses','使用次數'],['note','招式備註'],['stage','進化階段'],['desc','說明']];
-const esc=v=>String(v??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
-const safe=c=>{const o={...c};F.forEach(([k])=>{if(k in o)o[k]=esc(o[k])});return o};
-/*edits*/for(const [id,d] of Object.entries({"armstrong": {"hp": "160", "atk": "25", "def": "50", "spd": "0", "ma": "+15", "mh": "", "md": "", "ms": "", "move": "阿姆斯壯（字跡不清）", "name": "阿姆斯壯熊", "note": "招式名稱和後面的 +10 圖示字跡不清；屬性也請確認", "stage": "從太空人熊進化", "type": "鋼", "uses": "3/3", "desc": "站在月球上的太空人熊。"}, "bear40": {"hp": "40", "atk": "10", "def": "10", "spd": "10", "ma": "+4", "mh": "", "md": "", "ms": "", "move": "拳頭", "name": "熊熊", "note": "", "stage": "基礎", "type": "一般", "uses": "50/50", "desc": "粉紅色的小熊，胸口有一顆紅色圓點。"}, "bear50": {"hp": "40", "atk": "10", "def": "10", "spd": "10", "ma": "+4", "mh": "", "md": "", "ms": "", "move": "拳頭", "name": "熊熊", "note": "", "stage": "基礎", "type": "一般", "uses": "50/50", "desc": "粉紅色的熊熊，胸口有紅色圓點。"}, "bighammer": {"desc": "一把大大的木鎚。", "effect": "附有這張卡的熊熊攻擊時，🗡️ 攻擊加上 ❤️ HP 減少量的攻擊力", "limit": "", "name": "大鎚鎚"}, "dad": {"hp": "200", "atk": "50", "def": "60", "spd": "30", "ma": "", "mh": "+10", "md": "", "ms": "+10", "move": "玩手機", "name": "爸爸熊", "note": "", "stage": "從成人熊進化", "type": "一般", "uses": "5/5", "desc": "嘴邊有黑色鬍子，手拿咖啡色的手機。"}, "feed": {"desc": "一盒給熊熊吃的飼料。", "effect": "🗡️ 攻擊 +80", "limit": "限 🛡️ 防禦 70 以上", "name": "熊熊飼料"}, "frank": {"hp": "200", "atk": "0", "def": "140", "spd": "0", "ma": "+25", "mh": "+25", "md": "", "ms": "", "move": "餓餓", "name": "科學怪熊", "note": "", "stage": "從怪怪熊熊進化", "type": "惡", "uses": "3/3", "desc": "頭上插著螺絲，邊吃邊說「好吃」。防禦超高，但攻擊和速度是 0。"}, "ghost": {"hp": "140", "atk": "0", "def": "85", "spd": "0", "ma": "+20", "mh": "", "md": "", "ms": "+20", "move": "鬼鬼", "name": "鬼鬼熊", "note": "", "stage": "從熊熊進化", "type": "幽靈", "uses": "5/5", "desc": "紫色的幽靈熊，下半身像水滴。"}, "hammer": {"desc": "鎚頭側面有一顆星星的木鎚。", "effect": "熊熊 🗡️ 攻擊 +50", "limit": "", "name": "星星鎚"}, "houseman": {"hp": "670", "atk": "60", "def": "330", "spd": "0", "ma": "+100", "mh": "", "md": "+10", "ms": "", "move": "走動", "name": "房屋人熊", "note": "", "stage": "從房屋熊進化", "type": "鋼", "uses": "4/4", "desc": "房子形狀的熊，頭戴紅色屋頂，長著四隻腳。"}, "kid": {"hp": "50", "atk": "10", "def": "10", "spd": "10", "ma": "+10", "mh": "+10", "md": "", "ms": "", "move": "玩吃", "name": "小孩熊", "note": "", "stage": "基礎", "type": "一般", "uses": "10/10", "desc": "手上拿著黃色瓶子和紅色玩具的熊寶寶。"}, "monster": {"hp": "75", "atk": "0", "def": "20", "spd": "65", "ma": "+20", "mh": "", "md": "", "ms": "", "move": "亂咬", "name": "熊熊怪", "note": "", "stage": "從熊熊進化", "type": "惡", "uses": "5/5", "desc": "變成藍綠色的熊熊，一邊眼睛掉了出來，有尖牙和長爪。速度很快。"}, "rebuild": {"hp": "600", "atk": "20", "def": "330", "spd": "0", "ma": "+95", "mh": "", "md": "+5", "ms": "", "move": "建造", "name": "重建熊", "note": "", "stage": "從空地熊進化", "type": "地面", "uses": "4/4", "desc": "灰色的房子正在蓋，上面有起重機。"}, "shop": {"hp": "210", "atk": "130", "def": "40", "spd": "0", "ma": "+10", "mh": "", "md": "+20", "ms": "", "move": "賣東西", "name": "商店熊", "note": "", "stage": "從廢墟熊進化", "type": "岩石", "uses": "5/5", "desc": "灰色的小商店，兩側有紅色布條。"}})){const c=chars.concat(items).find(x=>x.id===id);for(const k in d){const i=['hp','atk','def','spd'].indexOf(k);if(i<0)c[k]=d[k];else{c.s=[...c.s];c.s[i]=+d[k]}}}/*end*/
-const favs=new Set();try{JSON.parse(localStorage.getItem('bear-favs')||'[]').forEach(x=>favs.add(x))}catch(e){}
-const toggleFav=id=>{favs.has(id)?favs.delete(id):favs.add(id);try{localStorage.setItem('bear-favs',JSON.stringify([...favs]))}catch(e){}};
+const isChar=c=>!!c.s;
+const parent=c=>(c.stage?.match(/^從(.+)進化$/)||[])[1];
+
+let tab='chars',cur,favs=new Set;
+try{favs=new Set(JSON.parse(localStorage.getItem('bear-favs')||'[]'))}catch{}
+const saveFavs=()=>{try{localStorage.setItem('bear-favs',JSON.stringify([...favs]))}catch{}};
+const shown=()=>cards.filter(c=>tab==='favs'?favs.has(c.id):isChar(c)===(tab==='chars'));
+
 const heart=(id,cls)=>`<button class="${cls}" data-fav="${id}" aria-pressed="${favs.has(id)}" aria-label="我的最愛">${favs.has(id)?'♥':'♡'}</button>`;
-const shownList=()=>chars.concat(items).filter(c=>tab==='favs'?favs.has(c.id):tab==='chars'?!!c.s:!c.s);
+const chip=c=>`<button data-id="${c.id}">${c.name}</button>`;
+
+function evolution(c){
+  const arrow='<span aria-label="進化成" role="img">→</span>';
+  const up=[];
+  for(let p=c,n=0;p&&parent(p)&&n<9;n++){const name=parent(p);up.unshift(name);p=cards.find(x=>x.name===name)}
+  const down=x=>{
+    const kids=cards.filter(y=>parent(y)===x.name&&y.id!==x.id&&y.id!==c.id);
+    return kids.length?kids.flatMap(y=>down(y).map(p=>[y,...p])):[[]];
+  };
+  const paths=down(c);
+  if(!up.length&&!paths[0].length)return'目前沒有進化卡';
+  const link=n=>{const m=cards.find(x=>x.name===n);return m?chip(m):`<span class="gap">${n}（尚未收錄）</span>`};
+  return paths.map(p=>`<div class="evo">${[...up.map(link),chip(c),...p.map(chip)].join(arrow)}</div>`).join('');
+}
+
+function detail(c){
+  let h=`<div><img src="cards/${c.id}.jpg" alt="${c.name}的手繪卡片"></div><div style="--c:${color(c)}"><h2>${c.name} <span class="t">${c.type}</span> ${heart(c.id,'fav')}</h2><p>${c.desc}</p>`;
+  if(isChar(c)){
+    h+='<dl>'+['❤️ HP','🗡️ 攻擊','🛡️ 防禦','🏃 速度'].map((n,i)=>`<dt>${n}</dt><dd>${c.s[i]}</dd><dd class="bar"><i style="width:${Math.min(100,c.s[i]/7)}%"></i></dd>`).join('')+'</dl>';
+    const fx=Object.keys(ICON).filter(k=>c[k]).map(k=>`${ICON[k][0]} ${ICON[k][1]} ${c[k]}`).join('　');
+    h+=`<h3>招式：${c.move}</h3><p>${fx}<br>使用次數 ${c.uses}</p>${c.note?`<p>${c.note}</p>`:''}<h3>進化路線</h3><p>${c.stage}</p>${evolution(c)}`;
+  }else{
+    h+=`<h3>效果</h3><p>${c.effect}</p>${c.limit?`<h3>使用限制</h3><p>${c.limit}</p>`:''}`;
+  }
+  return h+'</div>';
+}
+
 function draw(){
-const list=chars.concat(items).map(safe);
-document.querySelectorAll('nav button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab===tab);const n=b.dataset.tab==='chars'?chars.length:b.dataset.tab==='items'?items.length:chars.concat(items).filter(c=>favs.has(c.id)).length;b.innerHTML=({chars:'角色卡',items:'道具卡',favs:'♥ 最愛'})[b.dataset.tab]+' <span class="n">'+n+'</span>'});
-const shown=shownList().map(c=>list.find(x=>x.id===c.id));
-$('#grid').innerHTML=!shown.length&&tab==='favs'?'<p>還沒有最愛，點卡片右上角的 ♡ 加入。</p>':shown.map(c=>`<div class="cell">${heart(c.id,'heart')}<button data-id="${c.id}" aria-pressed="${c.id===cur}"><img src="${IMG[c.id]||''}" alt=""><b>${c.name}</b><small><span class="tag" style="background:${color(c)}">${c.type}</span>${c.s?'HP '+(c.s[0]??'？'):''}</small></button></div>`).join('');
-const c=list.find(x=>x.id===cur)||list[0],v=$('#view');
-if(!c){v.innerHTML='<p>還沒有道具卡。拍下道具卡的照片傳給 Claude，就能裁切後加到這裡。</p>';return}
-let h=`<div><img src="${IMG[c.id]||''}" alt="${c.name}的手繪卡片"></div><div style="--c:${color(c)}"><h2>${c.name} <span class="t">${c.type}</span> ${heart(c.id,'fav')}</h2><p>${c.desc}</p>`;
-if(c.s){
-const max=[700,700,700,700];
-h+='<dl>'+['❤️ HP','🗡️ 攻擊','🛡️ 防禦','🏃 速度'].map((n,i)=>`<dt>${n}</dt><dd>${c.s[i]??'？'}</dd><dd class="bar"><i style="width:${(c.s[i]||0)/max[i]*100}%"></i></dd>`).join('')+`</dl><h3>招式：${c.move}</h3><p>${Object.entries(ICON).filter(([k])=>c[k]).map(([k,[i,n]])=>`<span title="${n}">${i} ${n} ${c[k]}</span>`).join('　')}<br>使用次數 ${c.uses}</p><p>${c.note}</p><h3>進化路線</h3><p>${c.stage}</p><div class="evo">`;
-const P=x=>{const m=String(x.stage||'').match(/^從(.+)進化$/);return m?m[1].trim():''},to='<span aria-label="進化成" role="img">→</span>';
-const chip=n=>{const m=list.find(x=>x.name===n);return m?btn(m):`<span class="gap">${n}（尚未收錄）</span>`};
-const up=[];let q=c,g=0;while(q&&P(q)&&g++<9){up.unshift(P(q));q=list.find(x=>x.name===P(q))}
-const down=x=>{const k=list.filter(y=>P(y)===x.name&&y.id!==x.id&&y.id!==c.id);return k.length?k.flatMap(y=>down(y).map(p=>[y,...p])):[[]]};
-const paths=down(c);
-if(!up.length&&!paths[0].length)h+='目前沒有進化卡';
-else h+=paths.map((p,i)=>(i?'</div><div class="evo">':'')+[...up.map(chip),btn(c),...p.map(btn)].join(to)).join('');
-h+='</div>';
-}else h+=`<h3>效果</h3><p>${c.effect}</p>${c.limit?`<h3>使用限制</h3><p>${c.limit}</p>`:''}`;
-v.innerHTML=h+'</div>'}
-document.addEventListener('click',e=>{const dlg=$('#dlg');if(e.target===dlg){dlg.close();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='close'){dlg.close();return}const fromGrid=!!b.closest('#grid');if(b.dataset.fav){toggleFav(b.dataset.fav);draw();return}if(b.dataset.tab)tab=b.dataset.tab;else cur=b.dataset.id;draw();if(fromGrid){dlg.showModal();dlg.scrollTop=0}});
-$('#dlg').onclose=()=>{};
-draw();
-function step(n){if(!$('#dlg').open||document.querySelector('#view input'))return;const L=shownList();if(!L.length)return;cur=L[(Math.max(0,L.findIndex(c=>c.id===cur))+n+L.length)%L.length].id;draw();$('#dlg').scrollTop=0}
-let start=null;const d=$('#dlg');
-d.addEventListener('touchstart',e=>{const t=e.touches[0];start=e.touches.length===1?[t.clientX,t.clientY]:null},{passive:true});
-d.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],x=t.clientX-start[0],y=t.clientY-start[1];start=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)step(x<0?1:-1)});
+  document.querySelectorAll('nav button').forEach(b=>{
+    const t=b.dataset.tab,n=t==='favs'?favs.size:t==='chars'?chars.length:items.length;
+    b.setAttribute('aria-pressed',t===tab);
+    b.innerHTML=`${LABEL[t]} <span class="n">${n}</span>`;
+  });
+  const list=shown();
+  $('#grid').innerHTML=list.length?list.map(c=>`<div class="cell">${heart(c.id,'heart')}<button data-id="${c.id}" aria-pressed="${c.id===cur}"><img src="cards/${c.id}.jpg" alt=""><b>${c.name}</b><small><span class="tag" style="--c:${color(c)}">${c.type}</span>${isChar(c)?'HP '+c.s[0]:''}</small></button></div>`).join(''):'<p>還沒有最愛，點卡片右上角的 ♡ 加入。</p>';
+  if(cur)$('#view').innerHTML=detail(cards.find(c=>c.id===cur));
+}
+
+function step(n){
+  const list=shown();
+  if(!dlg.open||!list.length)return;
+  cur=list[(Math.max(0,list.findIndex(c=>c.id===cur))+n+list.length)%list.length].id;
+  draw();dlg.scrollTop=0;
+}
+
+document.addEventListener('click',e=>{
+  if(e.target===dlg)return dlg.close();
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.classList.contains('x'))return dlg.close();
+  if(b.dataset.fav){const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();return draw()}
+  if(b.dataset.tab)tab=b.dataset.tab;
+  else if(b.dataset.id){const open=!!b.closest('#grid');cur=b.dataset.id;draw();if(open&&!dlg.open){dlg.showModal();dlg.scrollTop=0}return}
+  draw();
+});
+
+// 左右滑動或方向鍵切換前後張卡片
+let start=null;
+dlg.addEventListener('touchstart',e=>{const t=e.touches[0];start=e.touches.length===1?[t.clientX,t.clientY]:null},{passive:true});
+dlg.addEventListener('touchend',e=>{
+  if(!start)return;
+  const t=e.changedTouches[0],x=t.clientX-start[0],y=t.clientY-start[1];start=null;
+  if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)step(x<0?1:-1);
+});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-</script></body></html>
+
+draw();
+</script>
+</body>
+</html>
